@@ -3,13 +3,15 @@ from django.http import HttpResponse
 
 def index(request):
     context = {
-        "title":"home",
-        "context":"Главная страница магазина - Home",
-        "list": ["first","second"],
-        "dict": {"first":1},
-        "is_auten": False
+        "title":"home - Главная",
+        "content" :"Магазин мебели HOME"
     }
     return render(request,"main/ind.html",context)
 
 def about(request):
-    return HttpResponse('Обо мне')
+    context = {
+        "title":"home - О нас",
+        "content" :"О нас",
+        "text_on_page" : "Текст о нас"
+    }
+    return render(request,"main/about.html",context)
